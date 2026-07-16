@@ -3,6 +3,7 @@ using TestApp.ToDoList.Module;
 using TestApp.ToDoList.Tracker;
 using TestApp.ToDoList.Repository;
 using TestApp.Server.ErrorHandling;
+using System.Text.Json.Serialization;
 
 namespace TestApp.Server
 {
@@ -20,7 +21,11 @@ namespace TestApp.Server
       services.AddDbContext<ToDoListDbContext>();
 
       // Add controllers
-      services.AddControllers();
+      services.AddControllers()
+              .AddJsonOptions(options =>
+              {
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+              });
 
       // Configure app services
       services.AddScoped<IToDoListTracker, ToDoListTracker>();
