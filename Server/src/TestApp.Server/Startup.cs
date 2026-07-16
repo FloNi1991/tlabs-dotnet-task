@@ -2,7 +2,7 @@ using TestApp.ToDoList.Store;
 using TestApp.ToDoList.Module;
 using TestApp.ToDoList.Tracker;
 using TestApp.ToDoList.Repository;
-
+using TestApp.Server.ErrorHandling;
 
 namespace TestApp.Server
 {
@@ -27,6 +27,9 @@ namespace TestApp.Server
       services.AddScoped<IToDoItemsRepository, ToDoItemsRepository>();
       services.AddScoped<ToDoListEntityModel>();
 
+      services.AddProblemDetails();
+      services.AddExceptionHandler<GlobalExceptionHandler>();
+
       services.AddCors(options =>
       {
         options.AddDefaultPolicy(policy =>
@@ -43,6 +46,7 @@ namespace TestApp.Server
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IServiceProvider svcProv)
     {
+      app.UseExceptionHandler();
 
       // Enable Swagger in all environments
       app.UseSwagger();

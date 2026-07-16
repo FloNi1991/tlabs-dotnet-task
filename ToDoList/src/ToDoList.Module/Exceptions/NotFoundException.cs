@@ -1,4 +1,9 @@
-public sealed class NotFoundException : Exception
+using System;
+
+namespace TestApp.ToDoList.Module.Exceptions
 {
-    public NotFoundException(string message) : base (message) { }
+    public sealed class NotFoundException : Exception
+    {
+        public NotFoundException(string message) : base (message) { }
+    }
 }
