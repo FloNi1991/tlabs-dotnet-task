@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TestApp.ToDoList.Entity;
 using TestApp.ToDoList.Module;
+using TestApp.ToDoList.Queries.ToDoItems;
 
 namespace TestApp.Server.Controllers
 {
@@ -16,9 +17,9 @@ namespace TestApp.Server.Controllers
     }
 
     [HttpGet]
-    public IList<ToDoItem> GetTasks()
+    public IList<ToDoItem> GetTasks([FromQuery] ToDoItemQuery query)
     {
-      var tasks = toDoListTracker.GetAllItems();
+      var tasks = toDoListTracker.GetAllItems(query);
       return tasks.ToList();
     }
 

@@ -5,6 +5,7 @@ using TestApp.ToDoList.Entity;
 using TestApp.ToDoList.Module;
 using TestApp.ToDoList.Repository;
 using TestApp.ToDoList.Module.Exceptions;
+using TestApp.ToDoList.Queries.ToDoItems;
 
 
 namespace TestApp.ToDoList.Tracker
@@ -53,10 +54,10 @@ namespace TestApp.ToDoList.Tracker
       return item;
     }
     /// <inheritdoc/>
-    public IEnumerable<ToDoItem> GetAllItems()
+    public IEnumerable<ToDoItem> GetAllItems(ToDoItemQuery query)
     {
       // Implementation for getting all to-do items
-      return repository.GetAllItems().ToList();
+      return repository.GetAllItems(query).ToList();
     }
     /// <inheritdoc/>
     public ToDoItem EditItem(int id, ToDoItem updatedTask)
