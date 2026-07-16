@@ -234,3 +234,9 @@ _Pvt_Extensions
 .fake/
 
 tst/coverage.json
+
+# Developer-specific VS Code configuration
+/.vscode/
+
+# Vite's locally generated dependency cach
+/Server/rsc/VueFrontend/.vite/
