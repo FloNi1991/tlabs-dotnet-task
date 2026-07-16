@@ -31,7 +31,8 @@ namespace TestApp.Server.ErrorHandling
                 Detail = GetDetail(statusCode, exception),
                 Instance = httpContext.Request.Path
             };
-
+            
+            problemDetails.Extensions["method"] = httpContext.Request.Method;
             problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
             httpContext.Response.StatusCode = statusCode;
 

@@ -4,6 +4,8 @@ using System.Linq;
 using TestApp.ToDoList.Entity;
 using TestApp.ToDoList.Module;
 using TestApp.ToDoList.Repository;
+using TestApp.ToDoList.Module.Exceptions;
+
 
 namespace TestApp.ToDoList.Tracker
 {
@@ -35,7 +37,7 @@ namespace TestApp.ToDoList.Tracker
     {
       var item = repository.GetItemById(id);
       if (null == item)
-        throw new ArgumentException($"Item with id {id} not found");
+        throw new NotFoundException($"Item with id {id} not found");
 
       repository.Delete(id);
       return item;
@@ -46,7 +48,7 @@ namespace TestApp.ToDoList.Tracker
       // Implementation for getting a specific to-do item
       var item = repository.GetItemById(id);
       if (null == item)
-        throw new ArgumentException($"Item with id {id} not found");
+        throw new NotFoundException($"Item with id {id} not found");
 
       return item;
     }
@@ -61,7 +63,7 @@ namespace TestApp.ToDoList.Tracker
     {
       var item = repository.GetItemById(id);
       if (null == item)
-        throw new ArgumentException($"Item with id {id} not found");
+        throw new NotFoundException($"Item with id {id} not found");
 
       item.Title = updatedTask.Title;
       item.IsCompleted = updatedTask.IsCompleted;
